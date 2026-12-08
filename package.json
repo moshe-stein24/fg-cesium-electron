@@ -1,0 +1,17 @@
+{
+  "name": "fg-cesium-electron",
+  "version": "0.2.0",
+  "description": "Flight model + Cesium Google 3D scenery in one Electron window",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "postinstall": "node scripts/copy-cesium.mjs"
+  },
+  "dependencies": {
+    "cesium": "^1.124.0",
+    "egm96-universal": "^1.1.1"
+  },
+  "devDependencies": {
+    "electron": "^33.0.0"
+  }
+}

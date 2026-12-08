@@ -1,0 +1,54 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>FlightGear → Cesium</title>
+<link rel="stylesheet" href="cesium/Widgets/widgets.css">
+<style>
+  html, body { margin:0; height:100%; background:#000; overflow:hidden; font:14px/1.35 ui-monospace,Menlo,Consolas,monospace; color:#7dff9a; }
+  #cesium { position:absolute; inset:0; }
+  /* HUD = green, big, for flying.  DEBUG = small grey, bottom-left, for calibration only. */
+  #smart { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+  .box { position:absolute; padding:6px 10px; background:rgba(0,0,0,.35); border:1px solid rgba(125,255,154,.35); border-radius:4px; text-shadow:0 0 3px #000; }
+  .box b { font-size:26px; }
+  #tl { left:24px; top:50%; transform:translateY(-50%); }
+  #tr { right:24px; top:50%; transform:translateY(-50%); text-align:right; }
+  #bc { left:50%; bottom:40px; transform:translateX(-50%); }
+  #pins { right:24px; top:24px; max-width:380px; font-size:12px; cursor:pointer; }
+  #dbg { position:absolute; left:6px; bottom:4px; font-size:11px; line-height:1.3; color:#9aa7a0; white-space:pre; pointer-events:none; text-shadow:0 0 2px #000; }
+  #status { position:absolute; left:50%; top:14px; transform:translateX(-50%); color:#ffd166; text-shadow:0 0 3px #000; }
+  #panel { position:absolute; left:0; top:0; bottom:0; width:430px; background:rgba(8,12,10,.93); border-right:1px solid #2a4; padding:10px; overflow:auto; z-index:5; }
+  #panel[hidden], .box[hidden], #dbg[hidden] { display:none; }
+  #panel h3 { margin:10px 0 4px; color:#fff; }
+  #panel input, #panel select, #panel button { background:#111; color:#7dff9a; border:1px solid #2a4; font:inherit; }
+  #acFilter, #acList { width:100%; box-sizing:border-box; }
+  .row { display:flex; gap:6px; align-items:center; padding:1px 0; }
+  .row .n { flex:1; cursor:default; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .row .n.dir { cursor:pointer; color:#fff; }
+  .row input { width:140px; }
+  .hint { color:#8a9; font-size:12px; }
+  #vals .row { cursor:pointer; justify-content:space-between; }
+  #vals .row span:last-child { color:#fff; }
+</style></head>
+<body>
+<div id="cesium"></div>
+<canvas id="smart"></canvas>
+<div id="tl" class="box" hidden><b id="ias">---</b> kt IAS<br>GS <span id="gs">--</span> kt</div>
+<div id="tr" class="box" hidden><b id="alt">---</b> ft MSL<br>AGL <span id="agl">--</span> ft<br>VS <span id="vs">--</span> fpm</div>
+<div id="bc" class="box" hidden>HDG <b id="hdg">---</b>°&nbsp; THR <span id="thr">--</span></div>
+<div id="pins" class="box" hidden></div>
+<div id="dbg"></div>
+<div id="status">Starting…</div>
+<div id="panel" hidden>
+  <div class="hint">Tab/Esc: close · F11 fullscreen · H: HUD · Shift+I: smart HUD · F3: debug<br>
+  View: arrows look, Shift+arrows snap (left/right/back/front), Q reset, R/F up/down, W/E left/right<br>
+  Fly: numpad 8/2 pitch, 4/6 roll, 0/Enter rudder, 5 level, PgUp/PgDn throttle, numpad +/- lift, B brake, P pause, Home respawn<br>
+  Ground: C resample now, L log sample, [ ] clearance ±1 m (Shift ±0.1)</div>
+  <h3>Aircraft</h3>
+  <select id="acList" size="2"><option value="ufo" selected>ufo — free-flying test aircraft</option></select>
+  <h3>Values</h3>
+  <div id="vals"></div>
+  <div class="hint">Click a value to pin it to the HUD (click again to unpin).</div>
+</div>
+<script>window.CESIUM_BASE_URL = './cesium/';</script>
+<script src="cesium/Cesium.js"></script>
+<script src="sim.js"></script>
+<script src="app.js"></script>
+</body></html>

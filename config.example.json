@@ -1,0 +1,9 @@
+{
+  "ionToken": "PASTE_YOUR_CESIUM_ION_TOKEN",
+  "fov": 70,
+  "eyeUp": 0.3,
+  "clearance": 1.0,
+  "invertPitch": false,
+  "start": { "name": "KJFK", "lat": 40.6398, "lon": -73.7789, "headingDeg": 40, "aglM": 2 },
+  "ufo": { "maxSpeed": 250, "accel": 40, "brake": 80, "pitchRate": 30, "rollRate": 60, "levelRate": 30, "yawRate": 25, "liftSpeed": 15 }
+}
